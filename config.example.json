@@ -1,0 +1,13 @@
+{
+  "gamma_host": "https://gamma-api.polymarket.com",
+  "clob_host": "https://clob.polymarket.com",
+  "default_limit": 25,
+  "min_liquidity": 1000,
+  "max_spread": 0.08,
+  "take_profit": 0.5,
+  "stop_loss": 0.5,
+  "paper_state_file": "paper_positions.json",
+  "team_research_file": "world_cup_team_research.csv",
+  "player_research_file": "world_cup_player_notes.csv",
+  "team_alias_file": "world_cup_team_aliases.csv"
+}

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bảng kèo World Cup Live</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="hero">
+      <div class="heroOverlay"></div>
+      <nav class="nav">
+        <div class="brand">
+          <span class="mark"></span>
+          <div>
+            <strong>Bảng kèo World Cup Live</strong>
+            <small>Polymarket + lịch thi đấu + research đội bóng</small>
+          </div>
+        </div>
+        <div class="navActions">
+          <div class="langSwitch" aria-label="Language">
+            <button id="langVi" class="lang active" type="button">VI</button>
+            <button id="langEn" class="lang" type="button">EN</button>
+          </div>
+          <button id="scanBtn" class="primary" type="button" data-i18n="scan">Cập nhật kèo ngay</button>
+        </div>
+      </nav>
+
+      <section class="heroContent">
+        <div>
+          <p class="eyebrow" data-i18n="eyebrow">Chế độ chơi liền</p>
+          <h1 data-i18n="title">Tìm kèo đáng vào cho trận đang đá và trận sắp đá.</h1>
+          <p class="sub" data-i18n="subtitle">Bot tự chỉnh bộ lọc phía sau, tự tính stake theo vốn, rồi chia kèo thành Vào ngay, Cân nhắc hoặc Theo dõi.</p>
+        </div>
+        <div class="livePanel">
+          <span class="pulse"></span>
+          <div>
+            <span class="label" data-i18n="liveData">Trạng thái dữ liệu</span>
+            <strong id="status" data-i18n="ready">Sẵn sàng</strong>
+          </div>
+        </div>
+      </section>
+    </header>
+
+    <main class="shell simple">
+      <aside class="controls">
+        <div class="sectionTitle">
+          <span data-i18n="setup">Thiết lập nhanh</span>
+          <button id="compactBtn" class="ghost" type="button" data-i18n="compact">Ẩn</button>
+        </div>
+
+        <div class="field">
+          <label for="bankroll" data-i18n="bankroll">Tổng vốn muốn phân bổ</label>
+          <input id="bankroll" type="number" min="1" step="1" value="100">
+        </div>
+
+        <div class="field">
+          <label for="riskProfile" data-i18n="riskProfile">Kiểu chơi</label>
+          <select id="riskProfile">
+            <option value="safe" data-i18n-option="safe">Ít rủi ro</option>
+            <option value="balanced" selected data-i18n-option="balanced">Cân bằng</option>
+            <option value="aggressive" data-i18n-option="aggressive">Mạo hiểm hơn</option>
+          </select>
+        </div>
+
+        <div class="grid2">
+          <div class="field">
+            <label for="windowHours" data-i18n="windowHours">Trận cần soi</label>
+            <select id="windowHours">
+              <option value="6">6 giờ tới</option>
+              <option value="12">12 giờ tới</option>
+              <option value="24" selected>24 giờ tới</option>
+              <option value="36">36 giờ tới</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="refreshEvery" data-i18n="refresh">Tự cập nhật</label>
+            <select id="refreshEvery">
+              <option value="20" selected>20 giây</option>
+              <option value="30">30 giây</option>
+              <option value="60">1 phút</option>
+              <option value="300">5 phút</option>
+              <option value="0">Tắt</option>
+            </select>
+          </div>
+        </div>
+
+        <label class="toggle">
+          <input id="demoOnError" type="checkbox" checked>
+          <span data-i18n="demoOnError">Dùng dữ liệu demo nếu mạng lỗi</span>
+        </label>
+
+        <div class="hint" data-i18n="hint">
+          Bot không tự đặt tiền. Hãy dùng các kèo này như danh sách cần kiểm tra ngay trên Polymarket trước khi quyết định.
+        </div>
+      </aside>
+
+      <section class="workspace">
+        <div class="stats">
+          <div class="stat">
+            <span class="label" data-i18n="instantPicks">Kèo vào ngay</span>
+            <strong id="pickCount">0</strong>
+          </div>
+          <div class="stat">
+            <span class="label" data-i18n="lastUpdated">Cập nhật lúc</span>
+            <strong id="lastUpdated">--</strong>
+          </div>
+          <div class="stat">
+            <span class="label" data-i18n="nextRefresh">Lần quét tới</span>
+            <strong id="nextRefresh">--</strong>
+          </div>
+          <div class="stat">
+            <span class="label" data-i18n="mode">Chế độ</span>
+            <strong data-i18n="reviewOnly">Phân tích, không tự cược</strong>
+          </div>
+        </div>
+
+        <div id="error" class="error" hidden></div>
+        <div id="results" class="results"></div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
